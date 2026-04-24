@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentiAI — AI-Powered Sentiment Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="navbar">
+            <div class="nav-brand"><i class="fas fa-brain"></i> SentiAI</div>
+            <div class="nav-links">
+                <a href="#" class="active">Analyzer</a>
+                <a href="#">History</a>
+                <a href="#">API Docs</a>
+                <a href="https://github.com/TasfinMahmud" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-glow"></div>
+            <h1>AI Sentiment <span class="gradient-text">Analyzer</span></h1>
+            <p>Powered by NLP — Analyze the emotional tone of any text in real-time</p>
+        </header>
+
+        <main class="analyzer-section">
+            <div class="input-card">
+                <div class="input-header">
+                    <h2><i class="fas fa-pen-fancy"></i> Enter Text to Analyze</h2>
+                    <div class="sample-btns">
+                        <button class="sample-btn" data-text="I absolutely love this product! It exceeded all my expectations and the quality is outstanding. Best purchase I've made this year!">😊 Positive</button>
+                        <button class="sample-btn" data-text="The service was terrible. I waited for 2 hours and nobody came to help. Very disappointing experience. I will never come back.">😠 Negative</button>
+                        <button class="sample-btn" data-text="The weather today is partly cloudy with temperatures around 72°F. There might be some rain in the evening according to the forecast.">😐 Neutral</button>
+                        <button class="sample-btn" data-text="The financial markets showed mixed signals today. While tech stocks rallied with a 3.2% gain, energy sector declined by 1.5%. Analysts remain cautiously optimistic about the Q3 outlook.">📊 Financial</button>
+                    </div>
+                </div>
+                <textarea id="textInput" placeholder="Type or paste your text here... Try news articles, product reviews, tweets, or financial reports." rows="5"></textarea>
+                <div class="input-footer">
+                    <span class="char-count"><span id="charCount">0</span> characters</span>
+                    <button id="analyzeBtn" class="analyze-btn"><i class="fas fa-magic"></i> Analyze Sentiment</button>
+                </div>
+            </div>
+
+            <div class="results-container" id="resultsContainer" style="display:none">
+                <div class="results-grid">
+                    <div class="result-card main-result">
+                        <div class="sentiment-gauge">
+                            <canvas id="gaugeChart" width="220" height="140"></canvas>
+                            <div class="gauge-label" id="gaugeLabel">—</div>
+                        </div>
+                        <div class="sentiment-badge" id="sentimentBadge">Analyzing...</div>
+                        <div class="confidence" id="confidenceText">Confidence: —</div>
+                    </div>
+                    <div class="result-card emotions-card">
+                        <h3><i class="fas fa-theater-masks"></i> Emotion Breakdown</h3>
+                        <div class="emotion-bars" id="emotionBars"></div>
+                    </div>
+                    <div class="result-card keywords-card">
+                        <h3><i class="fas fa-key"></i> Key Phrases</h3>
+                        <div class="keywords-cloud" id="keywordsCloud"></div>
+                    </div>
+                    <div class="result-card stats-card">
+                        <h3><i class="fas fa-chart-bar"></i> Text Statistics</h3>
+                        <div class="text-stats" id="textStats"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Built by <a href="https://github.com/TasfinMahmud" target="_blank">Tasfin Mahmud</a> — NLP-powered sentiment analysis using client-side processing</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
